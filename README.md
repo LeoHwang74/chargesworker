@@ -1,3 +1,66 @@
+# chargesworker (充电工) 0.9-trial
+
+English | [中文](#充电工-chargesworker-09-trial)
+
+A **trial build** of an Android app that monitors charging power in real time. Pure Java + WebView, zero third-party dependencies, built only on public system APIs (`BatteryManager` / `PowerManager`). No dangerous permissions, no root, no Shizuku.
+
+## Version info
+
+| Item | Value |
+| --- | --- |
+| App name | 充电工 (chargesworker) |
+| Version | 0.9-trial |
+| versionName | `0.9-trial-debug` |
+| versionCode | 1 |
+| Package | `com.stackletlab.chargesworker` |
+| File | `chargesworker-0.9-trial.apk` |
+| Size | 167,985 bytes (~164 KB) |
+| Build date | 2026-12-13 |
+| SHA-256 | `42FBB52ED28D167FE7A54DF138B618F1E2B727996C942379F9BC73DF9E9299E1` |
+
+Build environment: JDK 17 · Gradle 8.9 · AGP 8.7.3 · compileSdk / targetSdk 35 · minSdk 24 (Android 7.0).
+Permissions: `INTERNET` only (required by WebView). No dangerous permissions, no data uploaded.
+
+## Download
+
+Release asset: <https://github.com/LeoHwang74/chargesworker/releases/download/v0.9/chargesworker-0.9-trial.apk>
+Same file in this repo: [chargesworker-0.9-trial.apk](chargesworker-0.9-trial.apk)
+
+## Features
+
+Three screens plus a bottom navigation bar:
+
+1. **Home · live dashboard** — charging state, large wattage readout, adaptive 0–120 W arc gauge (breakpoints at 15 / 33 / 65 / 90 / 120 W), power-tier estimate, voltage / current / temperature, progress of the current session, 5-minute sparkline, diagnostic entries.
+2. **Curve · charging curve** — dual Y axis (power in W / battery level in %), coloured bands for the pre-charge / constant-current / constant-voltage / trickle phases, peak and 40 ℃ event markers, draggable crosshair readout, phase share, session statistics.
+3. **Report · session report** — 0–100 score ring, overview, phase analysis, conclusions and suggestions, measurement basis and disclaimer.
+
+The settings screen adjusts the sampling interval (1 / 2 / 5 s), shows the version and privacy notes, and clears the session.
+
+## Power basis
+
+- Power measured at the battery end, `P = V × I`, is the most trustworthy figure.
+- Charger output is estimated as `P_out ≈ (P_batt + P_sys) / η`, where `P_sys` is 1.5 W with the screen on and 0.5 W with it off, and `η` is 0.92 by default, 0.96 above 30 W.
+- Tiers map to 5 / 18 / 33 / 65 / 90 / 120 W; when `P_out < 10 W` only a qualitative judgement is shown, with no exact tier.
+- A current of `Long.MIN_VALUE`, vendor placeholder values, and µA / mA unit ambiguity are all handled, and charging current is always normalised to positive.
+
+## Install
+
+```bash
+adb install -r chargesworker-0.9-trial.apk
+```
+
+Debug and release share the same package name, so either installs directly over the other.
+
+## Trial limitations
+
+- Power is not the nameplate rating of the charger but a battery-side measurement plus an efficiency-based estimate, with roughly ±15 %–25 % error; the low-power range is qualitative only.
+- Most devices do not expose PD / PPS negotiation results through public APIs, so the charger's real wattage cannot be read.
+- No charger or cable authenticity checks, and no verdict on battery health degradation.
+- All data is processed on device: nothing is uploaded, nothing touches the network.
+- Not verified at runtime on a physical device; opening `index.html` directly in a browser enters demo mode.
+
+---
+
 # 充电工 chargesworker 0.9-trial
 
 安卓充电功率实时监测 App 的**试用版**。纯 Java + WebView，零第三方依赖，只用系统公开 API（`BatteryManager` / `PowerManager`），不申请危险权限、不用 root、不用 Shizuku。
@@ -17,13 +80,11 @@
 | SHA-256 | `42FBB52ED28D167FE7A54DF138B618F1E2B727996C942379F9BC73DF9E9299E1` |
 
 构建环境：JDK 17 · Gradle 8.9 · AGP 8.7.3 · compileSdk / targetSdk 35 · minSdk 24（Android 7.0）。
-
 权限：仅 `INTERNET`（WebView 需要），无危险权限，不联网上传数据。
 
 ## 下载
 
 Release 附件：<https://github.com/LeoHwang74/chargesworker/releases/download/v0.9/chargesworker-0.9-trial.apk>
-
 仓库内同一份文件：[chargesworker-0.9-trial.apk](chargesworker-0.9-trial.apk)
 
 ## 功能
